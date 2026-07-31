@@ -1,17 +1,17 @@
 {
-  "name": "lastlight",
+  "name": "thelastcall",
   "version": "1.0.0",
-  "description": "A Phaser game jam project.",
+  "description": "The Last Call - A Phaser game jam project.",
   "main": "main.js",
   "scripts": {
+    "dev": "vite",
     "start": "electron .",
-    "dev": "set NODE_ENV=development && electron .",
     "dist": "electron-builder",
     "package": "electron-packager . LastLight --platform=win32 --arch=x64 --overwrite --out=dist"
   },
   "build": {
-    "appId": "com.lastlight.game",
-    "productName": "Last Light",
+    "appId": "com.thelastcall.game",
+    "productName": "The Last Call",
     "directories": {
       "output": "dist"
     },
@@ -39,6 +39,7 @@
     "electron": "^28.0.0",
     "electron-builder": "^26.8.1",
     "electron-packager": "^17.1.2",
-    "electron-reloader": "^1.2.3"
+    "electron-reloader": "^1.2.3",
+    "vite": "^8.1.5"
   }
 }

@@ -1,16 +1,17 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
+const os = require('os');
+process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true';
 
-if (process.env.NODE_ENV === 'development' || !app.isPackaged) {
-    try {
-        require('electron-reloader')(module, {
-            debug: true,
-            watchRenderer: true
-        });
-    } catch (err) {
-        console.log('Reloader error:', err);
-    }
-}
+// Redirect all Electron cache/user data to a local path outside OneDrive
+// to prevent file-locking conflicts that crash DevTools
+const localDataDir = path.join(os.tmpdir(), 'thelastcall-dev');
+app.setPath('userData', localDataDir);
+app.commandLine.appendSwitch('disk-cache-dir', path.join(localDataDir, 'cache'));
+app.commandLine.appendSwitch('disk-cache-size', '0');
+app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
+app.commandLine.appendSwitch('disable-gpu');
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 function createWindow() {
     const win = new BrowserWindow({
@@ -20,7 +21,7 @@ function createWindow() {
         webPreferences: {
             nodeIntegration: false,
             contextIsolation: true,
-            sandbox: true
+            sandbox: false
         }
     });
 
@@ -31,9 +32,6 @@ function createWindow() {
         win.webContents.openDevTools({ mode: 'detach' });
     }
 }
-
-app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
-
 app.whenReady().then(() => {
     createWindow();
 
